@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAMO - Rating The Movie</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+
+<div id="toast" class="toast"></div>
+
+<!-- HEADER -->
+<div id="header">
+    <div class="header-inner">
+        <div class="logo-area" onclick="showSection('intro')">
+            <span class="logo-icon">🎬</span>
+            <span class="logo-text">RAMO</span>
+            <span class="logo-sub">Rating The Movie</span>
+        </div>
+        <div class="header-right">
+            <button class="theme-btn" onclick="toggleDark()" title="다크모드"><i class="fa fa-moon"></i></button>
+            <span id="loginStatus" class="login-status">비로그인</span>
+            <button class="logout-btn" id="logoutBtn" onclick="logout()" style="display:none">로그아웃</button>
+        </div>
+    </div>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+    <a href="#" onclick="showSection('intro')" data-section="intro"><i class="fa fa-home"></i> 홈</a>
+    <a href="#" onclick="showSection('movie')" data-section="movie"><i class="fa fa-film"></i> 인기 영화</a>
+    <a href="#" onclick="showSection('rating')" data-section="rating"><i class="fa fa-star"></i> 평점 매기기</a>
+    <a href="#" onclick="showSection('board')" data-section="board"><i class="fa fa-list"></i> 리뷰 게시판</a>
+    <a href="#" onclick="showSection('search')" data-section="search"><i class="fa fa-search"></i> 영화 검색</a>
+    <a href="#" onclick="showSection('join')" data-section="join"><i class="fa fa-user-plus"></i> 회원가입</a>
+    <a href="#" onclick="showSection('login')" data-section="login"><i class="fa fa-sign-in-alt"></i> 로그인</a>
+</nav>
+
+<div id="wrap">
+    <div id="content">
+
+        <!-- 홈 / 소개 -->
+        <section id="intro" class="section active">
+            <div class="hero-banner">
+                <div class="hero-text">
+                    <h1>🎬 RAMO</h1>
+                    <p>Rating The Movie — 영화를 보고 감상평과 별점을 남겨<br>다른 감상자들과 소통하세요!</p>
+                    <button class="btn-primary" onclick="showSection('movie')">영화 둘러보기 <i class="fa fa-arrow-right"></i></button>
+                </div>
+            </div>
+            <div class="stats-bar">
+                <div class="stat-item"><span id="statReviews">0</span><small>등록된 리뷰</small></div>
+                <div class="stat-item"><span>3</span><small>인기 영화</small></div>
+                <div class="stat-item"><span id="statUsers">0</span><small>가입 회원</small></div>
+            </div>
+        </section>
+
+        <!-- 인기 영화 -->
+        <section id="movie" class="section">
+            <h2 class="section-title"><i class="fa fa-fire"></i> 인기 영화</h2>
+            <div class="movie-grid">
+                <a href="https://www.coupangplay.com" target="_blank" class="movie-card-link">
+                    <div class="movie-card">
+                        <div class="poster-wrap">
+                            <img src="spiderman.png" class="poster" onerror="this.src='https://via.placeholder.com/300x420/e63946/fff?text=Spider-Man'">
+                            <div class="poster-overlay"><i class="fa fa-play-circle"></i> 보러가기</div>
+                        </div>
+                        <div class="movie-info">
+                            <h3>스파이더맨</h3>
+                            <p class="tagline">궁극의 스핀을 경험하라!</p>
+                            <div class="stars">★★★★★</div>
+                            <span class="genre-tag">액션</span><span class="genre-tag">SF</span>
+                        </div>
+                    </div>
+                </a>
+                <a href="https://www.coupangplay.com" target="_blank" class="movie-card-link">
+                    <div class="movie-card">
+                        <div class="poster-wrap">
+                            <img src="avengers.png" class="poster" onerror="this.src='https://via.placeholder.com/300x420/1d3557/fff?text=Avengers'">
+                            <div class="poster-overlay"><i class="fa fa-play-circle"></i> 보러가기</div>
+                        </div>
+                        <div class="movie-info">
+                            <h3>어벤져스</h3>
+                            <p class="tagline">최강의 슈퍼히어로들이 모였다!</p>
+                            <div class="stars">★★★★☆</div>
+                            <span class="genre-tag">액션</span><span class="genre-tag">어드벤처</span>
+                        </div>
+                    </div>
+                </a>
+                <a href="https://www.coupangplay.com" target="_blank" class="movie-card-link">
+                    <div class="movie-card">
+                        <div class="poster-wrap">
+                            <img src="interstella.png" class="poster" onerror="this.src='https://via.placeholder.com/300x420/023047/fff?text=Interstellar'">
+                            <div class="poster-overlay"><i class="fa fa-play-circle"></i> 보러가기</div>
+                        </div>
+                        <div class="movie-info">
+                            <h3>인터스텔라</h3>
+                            <p class="tagline">우린 답을 찾을 것이다, 늘 그랬듯이</p>
+                            <div class="stars">★★★★★</div>
+                            <span class="genre-tag">SF</span><span class="genre-tag">드라마</span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- 평점 매기기 -->
+        <section id="rating" class="section">
+            <h2 class="section-title"><i class="fa fa-star"></i> 평점 매기기</h2>
+            <div class="form-card">
+                <div class="form-group">
+                    <label>영화 제목 <span class="req">*</span></label>
+                    <input type="text" id="rTitle" placeholder="영화 제목을 입력하세요" maxlength="50">
+                    <span class="err" id="rTitleErr"></span>
+                </div>
+                <div class="form-group">
+                    <label>별점 선택 <span class="req">*</span></label>
+                    <div class="star-picker" id="starPicker">
+                        <span data-val="1" onclick="pickStar(1)">★</span>
+                        <span data-val="2" onclick="pickStar(2)">★</span>
+                        <span data-val="3" onclick="pickStar(3)">★</span>
+                        <span data-val="4" onclick="pickStar(4)">★</span>
+                        <span data-val="5" onclick="pickStar(5)">★</span>
+                    </div>
+                    <span class="star-label" id="starLabel">선택 안됨</span>
+                    <input type="hidden" id="rStar" value="">
+                    <span class="err" id="rStarErr"></span>
+                </div>
+                <div class="form-group">
+                    <label>한줄평 <span class="req">*</span></label>
+                    <textarea id="rComment" placeholder="영화 감상평을 입력하세요 (10자 이상)" maxlength="200" rows="3" oninput="updateCharCount()"></textarea>
+                    <div class="char-count"><span id="charCount">0</span>/200</div>
+                    <span class="err" id="rCommentErr"></span>
+                </div>
+                <div class="form-group">
+                    <label>닉네임 <span class="req">*</span></label>
+                    <input type="text" id="rNick" placeholder="닉네임을 입력하세요" maxlength="20">
+                    <span class="err" id="rNickErr"></span>
+                </div>
+                <button class="btn-primary full" onclick="addReview()"><i class="fa fa-paper-plane"></i> 리뷰 등록</button>
+            </div>
+        </section>
+
+        <!-- 리뷰 게시판 -->
+        <section id="board" class="section">
+            <h2 class="section-title"><i class="fa fa-list-alt"></i> 리뷰 게시판</h2>
+            <div class="board-toolbar">
+                <input type="text" id="boardSearch" placeholder="영화 제목 또는 닉네임 검색" oninput="filterBoard()">
+                <select id="boardSort" onchange="filterBoard()">
+                    <option value="newest">최신순</option>
+                    <option value="highest">별점 높은순</option>
+                    <option value="lowest">별점 낮은순</option>
+                </select>
+            </div>
+            <div id="reviewList"><p class="empty-msg">아직 등록된 리뷰가 없습니다.</p></div>
+        </section>
+
+        <!-- 영화 검색 -->
+        <section id="search" class="section">
+            <h2 class="section-title"><i class="fa fa-search"></i> 영화 검색</h2>
+            <div class="form-card">
+                <div class="search-bar">
+                    <input type="text" id="searchText" placeholder="영화 제목을 입력하세요" onkeydown="if(event.key==='Enter') searchMovie()">
+                    <button class="btn-primary" onclick="searchMovie()"><i class="fa fa-search"></i></button>
+                </div>
+                <div id="searchResult" class="search-result"></div>
+            </div>
+        </section>
+
+        <!-- 회원가입 -->
+        <section id="join" class="section">
+            <h2 class="section-title"><i class="fa fa-user-plus"></i> 회원가입</h2>
+            <div class="form-card">
+                <div class="form-group">
+                    <label>아이디 <span class="req">*</span></label>
+                    <input type="text" id="jId" placeholder="4~15자 영문, 숫자" maxlength="15" oninput="liveValidate('jId')">
+                    <span class="err" id="jIdErr"></span>
+                </div>
+                <div class="form-group">
+                    <label>비밀번호 <span class="req">*</span></label>
+                    <div class="pw-wrap">
+                        <input type="password" id="jPw" placeholder="8자 이상, 영문+숫자+특수문자" maxlength="30" oninput="liveValidate('jPw')">
+                        <i class="fa fa-eye pw-toggle" onclick="togglePw('jPw', this)"></i>
+                    </div>
+                    <div class="pw-strength" id="pwStrength"></div>
+                    <span class="err" id="jPwErr"></span>
+                </div>
+                <div class="form-group">
+                    <label>비밀번호 확인 <span class="req">*</span></label>
+                    <div class="pw-wrap">
+                        <input type="password" id="jPw2" placeholder="비밀번호 재입력" maxlength="30" oninput="liveValidate('jPw2')">
+                        <i class="fa fa-eye pw-toggle" onclick="togglePw('jPw2', this)"></i>
+                    </div>
+                    <span class="err" id="jPw2Err"></span>
+                </div>
+                <div class="form-group">
+                    <label>이메일 <span class="req">*</span></label>
+                    <input type="email" id="jEmail" placeholder="example@email.com" oninput="liveValidate('jEmail')">
+                    <span class="err" id="jEmailErr"></span>
+                </div>
+                <div class="form-group">
+                    <label>닉네임 <span class="req">*</span></label>
+                    <input type="text" id="jNick" placeholder="2~10자" maxlength="10" oninput="liveValidate('jNick')">
+                    <span class="err" id="jNickErr"></span>
+                </div>
+                <div class="form-group">
+                    <label>생년월일</label>
+                    <input type="date" id="jBirth">
+                </div>
+                <div class="form-group checkbox-group">
+                    <label><input type="checkbox" id="jRobot"> 로봇이 아닙니다</label>
+                    <label><input type="checkbox" id="jAgree"> 이용약관 및 개인정보 처리방침에 동의합니다 <span class="req">*</span></label>
+                </div>
+                <button class="btn-primary full" onclick="joinSubmit()"><i class="fa fa-check"></i> 가입하기</button>
+            </div>
+        </section>
+
+        <!-- 로그인 -->
+        <section id="login" class="section">
+            <h2 class="section-title"><i class="fa fa-sign-in-alt"></i> 로그인</h2>
+            <div class="form-card">
+                <div class="form-group">
+                    <label>아이디 <span class="req">*</span></label>
+                    <input type="text" id="lId" placeholder="아이디를 입력하세요" maxlength="15" onkeydown="if(event.key==='Enter') loginSubmit()">
+                    <span class="err" id="lIdErr"></span>
+                </div>
+                <div class="form-group">
+                    <label>비밀번호 <span class="req">*</span></label>
+                    <div class="pw-wrap">
+                        <input type="password" id="lPw" placeholder="비밀번호를 입력하세요" maxlength="30" onkeydown="if(event.key==='Enter') loginSubmit()">
+                        <i class="fa fa-eye pw-toggle" onclick="togglePw('lPw', this)"></i>
+                    </div>
+                    <span class="err" id="lPwErr"></span>
+                </div>
+                <button class="btn-primary full" onclick="loginSubmit()"><i class="fa fa-sign-in-alt"></i> 로그인</button>
+                <p class="form-footer">계정이 없으신가요? <a href="#" onclick="showSection('join')">회원가입</a></p>
+            </div>
+        </section>
+
+    </div><!-- /content -->
+
+    <!-- SIDEBAR -->
+    <aside id="side">
+        <div class="side-block">
+            <h3>
+             <i class="fa fa-clock"></i>
+            브랜뉴데이 개봉까지
+            </h3>
+
+<div id="countdown"></div>
+            <a href="https://youtu.be/1DgO-xiLfss" target="_blank">
+                <div class="ad-banner">🕷️ 스파이더맨 브랜뉴데이<br><small>7월 대개봉!</small></div>
+            </a>
+        </div>
+        <div class="side-block">
+            <h3><i class="fa fa-play"></i> 요약본 보러가기</h3>
+            <ul class="trailer-list">
+                <li><a href="https://youtu.be/-AjXSr1Ragw?si=BqLbSZRSCa4zZVaC" target="_blank"><i class="fa fa-youtube"></i> 스파이더맨</a></li>
+                <li><a href="https://youtu.be/D_xdgONRULM" target="_blank"><i class="fa fa-youtube"></i> 어벤져스</a></li>
+                <li><a href="https://youtu.be/4PxsaBOTjw0" target="_blank"><i class="fa fa-youtube"></i> 인터스텔라</a></li>
+            </ul>
+        </div>
+        <div class="side-block">
+            <h3><i class="fa fa-trophy"></i> 주간 TOP 리뷰</h3>
+            <div id="topReview"><p class="empty-msg-sm">리뷰를 등록해보세요!</p></div>
+        </div>
+        <div class="side-block notice">
+            <h3><i class="fa fa-info-circle"></i> 공지사항</h3>
+            <p>평점 등록은 로그인 후 더 많은 기능을 이용할 수 있습니다.</p>
+        </div>
+    </aside>
+</div>
+
+<footer id="footer">
+    <p>© 2025 RAMO — Rating The Movie. All rights reserved.</p>
+    <p>contact: chanjinsatoru@naver.com</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
